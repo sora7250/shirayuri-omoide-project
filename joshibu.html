@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>女子部の思い出 | しらゆり思い出プロジェクト</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--p:#5D4037;--s:#8D6E63;--a:#D7CCC8;--bg:#F5F5F5;--t:#3E2723;--w:#FFF;--suc:#4CAF50;--dan:#E57373;}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Zen Maru Gothic',sans-serif;background:var(--bg);color:var(--t);display:flex;flex-direction:column;min-height:100vh}
+header{background:var(--p);color:var(--w);padding:1rem;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,0.1)}h1{font-size:1.4rem;margin-top:5px}
+.container{width:100%;max-width:600px;margin:2rem auto;padding:0 1rem;flex:1}
+#login,#dash{background:var(--w);border-radius:15px;box-shadow:0 4px 15px rgba(93,64,55,0.1);overflow:hidden;transition:all 0.3s ease}
+#login{padding:2rem;text-align:center;margin-top:2rem}
+#dash{padding:1.5rem;display:none;} /* 初期非表示 */
+@media(min-width:768px){.container{max-width:800px}#login{padding:3rem}#dash{padding:2.5rem}h1{font-size:1.8rem}}
+.sw{display:flex;background:var(--a);border-radius:30px;padding:4px;margin:0 auto 2rem;position:relative;width:240px;cursor:pointer;max-width:100%}
+.opt{flex:1;padding:0.5rem;z-index:2;font-weight:700;color:var(--p);text-align:center;font-size:0.9rem}
+.bar{position:absolute;top:4px;left:4px;width:calc(50% - 4px);height:calc(100% - 8px);background:var(--w);border-radius:25px;transition:.3s;z-index:1}
+.sw.adm .bar{transform:translateX(100%)}
+input{width:100%;padding:0.8rem;margin-bottom:1.2rem;border:2px solid var(--a);border-radius:8px;font-size:1rem;outline:0;appearance:none}
+input:focus{border-color:var(--s)}label{display:block;text-align:left;margin-bottom:0.4rem;font-weight:700;color:var(--s);font-size:0.9rem}
+button{background:var(--s);color:var(--w);border:none;padding:0.8rem;border-radius:30px;font-size:1rem;cursor:pointer;font-weight:700;width:100%;transition:0.3s}
+button:hover{background:var(--p);transform:translateY(-2px)}.logout{background:0 0;color:var(--s);border:1px solid var(--s);width:auto;padding:0.4rem 1rem;font-size:0.8rem}
+.err{color:var(--dan);margin-top:1rem;font-size:0.9rem;display:none}.shake{animation:s .5s}@keyframes s{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+.d-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--a);padding-bottom:1rem;margin-bottom:1rem}
+table{width:100%;border-collapse:collapse;margin-top:1rem}th,td{padding:1rem 0.5rem;text-align:left;border-bottom:1px solid var(--a)}th{color:var(--s);font-size:0.9rem;white-space:nowrap}
+.lnk{text-decoration:none;color:var(--p);background:var(--a);padding:0.5rem 1rem;border-radius:20px;font-size:0.85rem;white-space:nowrap;display:inline-block}.lnk:hover{background:var(--s);color:var(--w)}
+.adm-box{background:#FAFAFA;padding:1.5rem;border-radius:10px;margin-bottom:2rem;border:1px solid var(--a)}
+.mnt{background:#FFF3E0;border:1px solid #FF9800;padding:1rem;border-radius:8px;margin-bottom:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.bad{padding:.3rem .8rem;border-radius:12px;font-size:.8rem;color:#fff;background:var(--suc)}.bad.p{background:var(--dan)}
+footer{text-align:center;padding:3rem 1rem 2rem;color:var(--s)}
+.credit{font-size:0.65rem;opacity:0.6;margin-top:0.8rem;letter-spacing:0.05em}
+</style>
+</head>
+<body>
+<header><div style="font-size:0.8rem;opacity:0.9">しらゆり思い出プロジェクト</div><h1 id="ttl">女子部の思い出</h1></header>
+<div class="container">
+<div id="login"><div class="sw" id="sw" onclick="tRole()"><div class="bar"></div><div class="opt">使用者</div><div class="opt">運営者</div></div>
+<h2 id="l-h" style="color:var(--p);margin-bottom:1.5rem;font-size:1.3rem">User Login</h2>
+<label>ユーザー名</label><input type="text" id="u"><label>パスワード</label><input type="password" id="p">
+<button onclick="auth()">ログイン</button><p id="err" class="err">認証情報が違います</p></div>
+<div id="dash"><div class="d-head"><h3 id="d-t" style="color:var(--p)">リンク集</h3><button class="logout" onclick="location.reload()">ログアウト</button></div>
+<div id="adm" style="display:none"><div class="mnt"><div><strong>公開設定:</strong> <span id="st" class="bad">公開中</span></div><button onclick="tMnt()" style="width:auto;padding:.4rem 1rem;font-size:0.9rem">切替</button></div>
+<div class="adm-box"><h4>新規リンク</h4><input type="text" id="nn" placeholder="名前" style="margin-top:0.5rem"><input type="url" id="nu" placeholder="URL"><button onclick="add()">追加</button></div></div>
+<table id="tbl"><thead><tr><th>リンク名</th><th>アクセス</th></tr></thead><tbody id="lst"></tbody></table></div></div>
+<footer>
+    <div style="font-size:0.8rem">&copy; 2026 Shirayuri Omoide Project</div>
+    <div class="credit">このサイトはCanvas Coreのシステム開発部門によって製作されました。</div>
+</footer>
+<script>
+const CFG={k:"sys_joshibu",u:[{id:"Joshibu",pass:"joshibu"}],a:{id:"Joshibu-Unei02",pass:"Joshibu-Unei02"}};
+let S={r:'u',l:[],m:false};
+onload=()=>{let d=localStorage.getItem(CFG.k),m=localStorage.getItem(CFG.k+"_m");S.l=d?JSON.parse(d):[];S.m=m?JSON.parse(m):false;rMnt();
+document.getElementById('p').addEventListener('keypress',e=>{if(e.key==='Enter')auth()})};
+function tRole(){S.r=S.r==='u'?'a':'u';let w=document.getElementById('sw'),h=document.getElementById('l-h');
+if(S.r==='a'){w.classList.add('adm');h.innerText="Admin Login";h.style.color="var(--dan)"}else{w.classList.remove('adm');h.innerText="User Login";h.style.color="var(--p)"}}
+function auth(){let u=document.getElementById('u').value,p=document.getElementById('p').value;
+if(S.r==='u'){if(CFG.u.some(x=>x.id===u&&x.pass===p)){if(S.m){alert("このサイトは現在準備中です。運営者にお問い合わせください。");return}go(0)}else err()}
+else{if(u===CFG.a.id&&p===CFG.a.pass)go(1);else err()}}
+function err(){let e=document.getElementById('err');e.style.display='block';e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
+function go(a){document.getElementById('login').style.display='none';document.getElementById('dash').style.display='block';
+document.getElementById('adm').style.display=a?'block':'none';document.getElementById('d-t').innerText=a?"管理パネル":"リンク集";ren()}
+function add(){let n=document.getElementById('nn').value,u=document.getElementById('nu').value;if(n&&u){S.l.push({id:Date.now(),n,u});sv();document.getElementById('nn').value='';document.getElementById('nu').value=''}}
+function del(i){if(confirm("削除しますか？")){S.l=S.l.filter(x=>x.id!==i);sv()}}
+function tMnt(){S.m=!S.m;localStorage.setItem(CFG.k+"_m",JSON.stringify(S.m));rMnt();alert(S.m?"非公開にしました":"公開しました")}
+function rMnt(){let b=document.getElementById('st');b.innerText=S.m?"準備中 (非公開)":"公開中";b.className="bad "+(S.m?"p":"")}
+function sv(){localStorage.setItem(CFG.k,JSON.stringify(S.l));ren()}
+function ren(){let h=document.getElementById('lst');h.innerHTML='';S.l.forEach(l=>{let isAdmin=document.getElementById('adm').style.display==='block';
+let act=isAdmin?`<button onclick="del(${l.id})" style="background:var(--dan);width:auto;padding:.4rem 0.8rem;font-size:0.8rem;border-radius:15px;color:#fff;border:none;">削除</button>`:`<a href="${l.u}" target="_blank" class="lnk">開く ↗</a>`;
+h.innerHTML+=`<tr><td style="word-break:break-all">${esc(l.n)}</td><td style="width:80px;text-align:right">${act}</td></tr>`})}
+function esc(s){return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','{':'&quot;','}':'&#039;'}[m]))}
+</script></body></html>
